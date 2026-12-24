@@ -1,0 +1,29 @@
+# Demo and self-hosted stack. Works with no paid APIs and no Meta credentials: the sample sandbox runs immediately.
+# Real Instagram connection requires META_APP_ID / META_APP_SECRET and TOKEN_ENCRYPTION_KEY in .env (see docs/META_SETUP.md).
+services:
+  app:
+    build: .
+    image: reelwave:latest
+    env_file: .env
+    environment:
+      DATABASE_PATH: /app/data/reelwave.sqlite
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - reelwave-data:/app/data
+    restart: unless-stopped
+
+  worker:
+    image: reelwave:latest
+    command: ["node", "--disable-warning=ExperimentalWarning", "dist/worker.js"]
+    env_file: .env
+    environment:
+      DATABASE_PATH: /app/data/reelwave.sqlite
+    volumes:
+      - reelwave-data:/app/data
+    depends_on:
+      - app
+    restart: unless-stopped
+
+volumes:
+  reelwave-data:
