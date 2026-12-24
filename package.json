@@ -1,0 +1,26 @@
+{
+  "name": "reelwave",
+  "version": "0.1.0",
+  "description": "Reelwave: niche trend alerts, one-tap original Reel plans and follower analytics for Instagram creators.",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.ts",
+    "worker": "node --disable-warning=ExperimentalWarning src/worker.ts",
+    "demo:reset": "node --disable-warning=ExperimentalWarning scripts/seed-demo.ts",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-assets.mjs",
+    "start:prod": "node --disable-warning=ExperimentalWarning dist/server.js",
+    "smoke": "bash scripts/smoke.sh",
+    "backup": "node --disable-warning=ExperimentalWarning scripts/backup.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}
